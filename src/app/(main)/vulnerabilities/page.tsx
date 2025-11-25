@@ -182,7 +182,7 @@ export default function VulnerabilitiesPage() {
                     <CardDescription>強迫已驗證的使用者執行不希望的操作。</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                    <p className="text-sm text-muted-foreground">攻擊者在其網站上製作一個惡意連結或表單，該連結或表單會向您的網站提交一個請求（例如，轉帳或更改密碼）。如果使用者登入了您的網站並訪問了攻擊者的網站，他們的瀏覽器會自動包含他們的會話 cookie，並且該請求將以他們的身份執行。</p>
+                    <p className="text-sm text-muted-foreground">攻擊者在其網站上製作一個惡意連結或表單，該連結或表單會向您的網站提交一個請求（例如，轉帳或更改密碼）。如果使用者登入了您的網站並訪問了攻擊者的網站，他們的瀏覽器會自動包含他們的會話 cookie，並且该請求將以他們的身份執行。</p>
                      <Alert>
                         <ShieldCheck className="h-4 w-4" />
                         <AlertTitle>緩解方法：反 CSRF 權杖</AlertTitle>
@@ -200,7 +200,7 @@ export default function VulnerabilitiesPage() {
                     <CardDescription>透過操縱物件參考（如 ID）來存取未經授權的資料。</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                     <p className="text-sm text-muted-foreground">一個使用者訪問 <code>/profile/123</code>。他們嘗試將 URL 更改為 <code>/profile/124</code> 並成功查看了另一個使用者的個人資料。這是因為後端只檢查了身份驗證，而沒有檢查授權（即使用者 123 是否被允許查看個人資料 124）。</p>
+                     <p className="text-sm text-muted-foreground">一个使用者訪問 <code>/profile/123</code>。他們嘗試將 URL 更改為 <code>/profile/124</code> 並成功查看了另一個使用者的個人資料。這是因為後端只檢查了身份驗證，而沒有檢查授權（即使用者 123 是否被允許查看個人資料 124）。</p>
                      <Alert>
                         <ShieldCheck className="h-4 w-4" />
                         <AlertTitle>緩解方法：所有權檢查</AlertTitle>

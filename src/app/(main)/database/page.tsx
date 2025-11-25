@@ -30,7 +30,7 @@ export default function DatabasePage() {
     <div>
       <PageHeader
         title="安全的資料庫設計"
-        description="建立安全且具韌性的資料庫的原則與實踐。"
+        description="建立安全且具韌性的資料庫的原則与實踐。"
       />
       <div className="grid gap-6">
         <Card>
@@ -67,7 +67,7 @@ export default function DatabasePage() {
                 </CardHeader>
                 <CardContent className="space-y-2 text-sm text-muted-foreground">
                     <p><strong>傳輸中加密:</strong> 客戶端、伺服器和資料庫之間的所有通訊都必須使用 TLS（Web 流量使用 HTTPS）進行加密，以防止中間人（MitM）攻擊。</p>
-                    <p><strong>靜態加密:</strong> 敏感資料，如範例中的 <code>patient_records</code>，在寫入資料庫之前於應用層進行加密。我們使用像 AES-256-GCM 這樣的強對稱演算法。每筆記錄都有一個唯一的初始化向量（IV）以防止密碼學模式。</p>
+                    <p><strong>靜態加密:</strong> 敏感資料，如範例中的 <code>patient_records</code>，在寫入資料庫之前於應用層进行加密。我們使用像 AES-256-GCM 這樣的強對稱演算法。每筆記錄都有一個唯一的初始化向量（IV）以防止密碼學模式。</p>
                 </CardContent>
             </Card>
             <Card>

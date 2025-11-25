@@ -20,18 +20,18 @@ export async function runDocumentationGeneration() {
 ├── app
 │   ├── (main)
 │   │   ├── layout.tsx
-│   │   ├── page.tsx (Dashboard)
+│   │   ├── page.tsx (儀表板)
 │   │   ├── vulnerabilities/page.tsx
 │   │   ├── audit/page.tsx
 │   │   ├── database/page.tsx
 │   │   ├── documentation/page.tsx
 │   │   └── report/page.tsx
-│   ├── layout.tsx (Root Layout)
+│   ├── layout.tsx (根佈局)
 │   └── globals.css
 ├── components
 │   ├── main-sidebar.tsx
 │   ├── page-header.tsx
-│   └── ui/ (ShadCN components)
+│   └── ui/ (ShadCN 元件)
 ├── lib
 │   └── utils.ts
 └── ai

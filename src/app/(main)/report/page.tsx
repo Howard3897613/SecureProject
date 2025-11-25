@@ -5,9 +5,8 @@ import {
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
-  Pie,
-  PieChart
 } from "@/components/ui/chart";
+import { Pie, PieChart } from "recharts";
 
 const backendFeatures = [
     "預防 SQL 注入",
@@ -30,8 +29,8 @@ const chartData = [
 
 const chartConfig = {
     value: { label: "設計" },
-    "Backend Security": { label: "後端" },
-    "Frontend Security": { label: "前端" }
+    "後端安全": { label: "後端" },
+    "前端安全": { label: "前端" }
 };
 
 export default function ReportPage() {
@@ -106,7 +105,7 @@ export default function ReportPage() {
              <div>
                 <h3 className="font-semibold flex items-center gap-2"><CheckCircle className="size-4" /> 2. 內容安全策略 (CSP)</h3>
                 <p className="text-sm text-muted-foreground mt-1">
-                    雖然我們已經討論過用於點擊劫持的 CSP，但可以實作更全面的 CSP 來精確控制允許載入哪些資源（腳本、樣式、圖片等）。這透過將受信任的內容來源列入白名單並阻止任何未經授權的內聯腳本或外部網域，提供了一個有效的深度防禦層，以對抗 XSS 攻擊。
+                    雖然我們已經討論過用於點擊劫持的 CSP，但可以實作更全面的 CSP 來精確控制允许載入哪些資源（腳本、樣式、圖片等）。這透過將受信任的內容來源列入白名單並阻止任何未經授權的內聯腳本或外部網域，提供了一個有效的深度防禦層，以對抗 XSS 攻擊。
                 </p>
             </div>
         </CardContent>
