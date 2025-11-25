@@ -8,7 +8,7 @@ export async function runSecurityAnalysis(suggestions: string) {
   try {
     const result = await analyzeSecuritySuggestions({ suggestions });
     return result.analysis;
-  } catch (error) => {
+  } catch (error) {
     console.error("Error in runSecurityAnalysis:", error);
     return "An error occurred while analyzing the suggestions. Please check the server logs.";
   }
