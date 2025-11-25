@@ -5,31 +5,9 @@ import {
   ShieldCheck,
   ArrowRight,
 } from "lucide-react";
-import {
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-  Bar,
-} from "@/components/ui/chart"
-import { BarChart as RechartsBarChart } from "recharts";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-
-const chartData = [
-  { type: "Backend", implemented: 5, total: 5 },
-  { type: "Frontend", implemented: 3, total: 3 },
-];
-
-const chartConfig = {
-  implemented: {
-    label: "Implemented",
-    color: "hsl(var(--primary))",
-  },
-  total: {
-    label: "Required",
-    color: "hsl(var(--border))",
-  }
-}
+import { SecurityChart } from "@/components/security-chart";
 
 export default function DashboardPage() {
   return (
@@ -50,16 +28,7 @@ export default function DashboardPage() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <ChartContainer config={chartConfig} className="h-[250px] w-full">
-                <RechartsBarChart accessibilityLayer data={chartData} layout="vertical" margin={{ left: 10 }}>
-                    <ChartTooltip
-                        cursor={false}
-                        content={<ChartTooltipContent indicator="dot" />}
-                    />
-                    <Bar dataKey="total" fill="var(--color-total)" radius={5} stackId="a" />
-                    <Bar dataKey="implemented" fill="var(--color-implemented)" radius={5} stackId="a" />
-                </RechartsBarChart>
-            </ChartContainer>
+            <SecurityChart />
           </CardContent>
         </Card>
 
