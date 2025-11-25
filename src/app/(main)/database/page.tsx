@@ -3,7 +3,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { KeyRound, ShieldCheck, DatabaseBackup } from "lucide-react";
 
 const sqlSchema = `
--- Users table to store authentication information
+-- 用於儲存驗證資訊的使用者資料表
 CREATE TABLE users (
     id INT PRIMARY KEY AUTO_INCREMENT,
     username VARCHAR(255) UNIQUE NOT NULL,
@@ -12,13 +12,13 @@ CREATE TABLE users (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- Sensitive data table with encryption
+-- 帶有加密的敏感資料表
 CREATE TABLE patient_records (
     id INT PRIMARY KEY AUTO_INCREMENT,
     user_id INT,
-    -- 'record_data' would be stored as an encrypted blob/text
+    -- 'record_data' 將作為加密的 blob/text 儲存
     encrypted_record_data TEXT NOT NULL, 
-    -- An initialization vector or nonce, unique per record
+    -- 每個記錄唯一的初始化向量或 nonce
     iv VARCHAR(255) NOT NULL, 
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES users(id)
@@ -29,27 +29,27 @@ export default function DatabasePage() {
   return (
     <div>
       <PageHeader
-        title="Secure Database Design"
-        description="Principles and practices for building a secure and resilient database."
+        title="安全的資料庫設計"
+        description="建立安全且具韌性的資料庫的原則與實踐。"
       />
       <div className="grid gap-6">
         <Card>
           <CardHeader>
-            <CardTitle>Database Schema & Access Control</CardTitle>
+            <CardTitle>資料庫結構與存取控制</CardTitle>
             <CardDescription>
-              A well-designed schema is the first line of defense.
+              一個設計良好的結構是第一道防線。
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <p className="text-sm text-muted-foreground">
-              The database schema is designed with security in mind, incorporating principles like least privilege and separation of duties. We define distinct roles to ensure users can only access the data necessary for their functions.
+              資料庫結構的設計考慮到了安全性，融入了最小權限和職責分離等原則。我們定義了不同的角色，以確保使用者只能存取其職能所需的資料。
             </p>
             <ul className="list-disc pl-5 text-sm space-y-2 text-muted-foreground">
-                <li><strong>Users Table:</strong> Stores credentials securely. Passwords are never stored in plaintext; instead, we store a salted hash (e.g., using bcrypt or Argon2).</li>
-                <li><strong>Role-Based Access Control (RBAC):</strong> The <code>role</code> column in the <code>users</code> table (e.g., 'admin', 'user') allows the application backend to enforce different permission levels.</li>
-                <li><strong>Foreign Keys:</strong> Enforce relational integrity, preventing orphaned records.</li>
+                <li><strong>使用者資料表 (Users Table):</strong> 安全地儲存憑證。密碼絕不會以純文字儲存；相反，我們儲存加鹽的雜湊值（例如，使用 bcrypt 或 Argon2）。</li>
+                <li><strong>角色型存取控制 (RBAC):</strong> <code>users</code> 資料表中的 <code>role</code> 欄位（例如 'admin', 'user'）允許應用程式後端強制執行不同的權限等級。</li>
+                <li><strong>外鍵 (Foreign Keys):</strong> 強制執行關聯完整性，防止孤立記錄。</li>
             </ul>
-            <h4 className="font-semibold pt-4">Example SQL Schema:</h4>
+            <h4 className="font-semibold pt-4">SQL 結構範例:</h4>
             <pre className="whitespace-pre-wrap rounded-md bg-muted p-4 font-code text-sm text-foreground">
                 <code>{sqlSchema}</code>
             </pre>
@@ -61,30 +61,30 @@ export default function DatabasePage() {
                 <CardHeader className="flex flex-row items-center gap-4 space-y-0">
                     <KeyRound className="size-8 text-primary" />
                     <div>
-                        <CardTitle>Data Encryption</CardTitle>
-                        <CardDescription>Protecting data at rest and in transit.</CardDescription>
+                        <CardTitle>資料加密</CardTitle>
+                        <CardDescription>保護靜態和傳輸中的資料。</CardDescription>
                     </div>
                 </CardHeader>
                 <CardContent className="space-y-2 text-sm text-muted-foreground">
-                    <p><strong>Encryption in Transit:</strong> All communication between the client, server, and database must be encrypted using TLS (HTTPS for web traffic) to prevent Man-in-the-Middle (MitM) attacks.</p>
-                    <p><strong>Encryption at Rest:</strong> Sensitive data, like the <code>patient_records</code> in the example, is encrypted at the application layer before being written to the database. We use a strong symmetric algorithm like AES-256-GCM. Each record has a unique Initialization Vector (IV) to prevent cryptographic patterns.</p>
+                    <p><strong>傳輸中加密:</strong> 客戶端、伺服器和資料庫之間的所有通訊都必須使用 TLS（Web 流量使用 HTTPS）進行加密，以防止中間人（MitM）攻擊。</p>
+                    <p><strong>靜態加密:</strong> 敏感資料，如範例中的 <code>patient_records</code>，在寫入資料庫之前於應用層進行加密。我們使用像 AES-256-GCM 這樣的強對稱演算法。每筆記錄都有一個唯一的初始化向量（IV）以防止密碼學模式。</p>
                 </CardContent>
             </Card>
             <Card>
                 <CardHeader className="flex flex-row items-center gap-4 space-y-0">
                     <DatabaseBackup className="size-8 text-primary" />
                     <div>
-                        <CardTitle>Backup and Recovery</CardTitle>
-                        <CardDescription>Ensuring data availability and integrity.</CardDescription>
+                        <CardTitle>備份與還原</CardTitle>
+                        <CardDescription>確保資料的可用性和完整性。</CardDescription>
                     </div>
                 </CardHeader>
                 <CardContent className="space-y-2 text-sm text-muted-foreground">
-                    <p>A robust backup strategy is crucial for recovering from data loss, corruption, or a ransomware attack.</p>
+                    <p>一個穩健的備份策略對於從資料遺失、損毀或勒索軟體攻擊中恢復至關重要。</p>
                     <ul className="list-disc pl-5 space-y-1">
-                        <li><strong>Regular Backups:</strong> Automated daily backups of the entire database.</li>
-                        <li><strong>Secure Storage:</strong> Backups are encrypted and stored in a separate, secure location.</li>
-                        <li><strong>Point-in-Time Recovery (PITR):</strong> Transaction logs are enabled to allow for restoring the database to a specific point in time.</li>
-                        <li><strong>Regular Testing:</strong> Recovery procedures are tested periodically to ensure they are effective.</li>
+                        <li><strong>定期備份:</strong> 自動每日備份整個資料庫。</li>
+                        <li><strong>安全儲存:</strong> 備份經過加密並儲存在一個獨立、安全的位置。</li>
+                        <li><strong>時間點還原 (PITR):</strong> 啟用交易日誌以允許將資料庫還原到特定的時間點。</li>
+                        <li><strong>定期測試:</strong> 定期測試還原程序以確保其有效性。</li>
                     </ul>
                 </CardContent>
             </Card>

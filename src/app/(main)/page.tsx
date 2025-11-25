@@ -13,18 +13,18 @@ export default function DashboardPage() {
   return (
     <div>
       <PageHeader
-        title="Security Dashboard"
-        description="Overview of the Secure Course Project's security posture."
+        title="安全儀表板"
+        description="安全課程專案的安全性概覽。"
       />
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <BarChart className="size-5" />
-              Security Design Implementation
+              安全設計實作
             </CardTitle>
             <CardDescription>
-              Progress on implementing required security designs.
+              實作所需安全設計的進度。
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -37,31 +37,31 @@ export default function DashboardPage() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <ShieldCheck className="size-5 text-green-500" />
-                Key Security Features
+                關鍵安全功能
               </CardTitle>
             </CardHeader>
             <CardContent>
               <ul className="space-y-2 text-sm text-muted-foreground">
-                <li className="flex items-center gap-2">Backend: SQLi, XSS, Auth Bypass, CSRF, IDOR</li>
-                <li className="flex items-center gap-2">Frontend: XSS, Clickjacking, MitM</li>
-                <li className="flex items-center gap-2">GenAI-powered Audit & Documentation</li>
+                <li className="flex items-center gap-2">後端：SQLi、XSS、Auth Bypass、CSRF、IDOR</li>
+                <li className="flex items-center gap-2">前端：XSS、Clickjacking、MitM</li>
+                <li className="flex items-center gap-2">由 GenAI 驅動的稽核與文件</li>
               </ul>
             </CardContent>
           </Card>
           
           <Card>
             <CardHeader>
-                <CardTitle>Quick Actions</CardTitle>
+                <CardTitle>快速操作</CardTitle>
             </CardHeader>
             <CardContent className="flex flex-col gap-2">
                 <Link href="/vulnerabilities" passHref>
                     <Button variant="outline" className="w-full justify-between">
-                        Simulate Attacks <ArrowRight className="size-4" />
+                        模擬攻擊 <ArrowRight className="size-4" />
                     </Button>
                 </Link>
                 <Link href="/audit" passHref>
                     <Button variant="outline" className="w-full justify-between">
-                        Run Security Audit <ArrowRight className="size-4" />
+                        執行安全稽核 <ArrowRight className="size-4" />
                     </Button>
                 </Link>
             </CardContent>
@@ -71,12 +71,12 @@ export default function DashboardPage() {
       
       <Card className="mt-6">
         <CardHeader>
-            <CardTitle>Project Overview</CardTitle>
-            <CardDescription>This project is a final assignment for an Information Security course, focusing on the practical implementation of web security principles.</CardDescription>
+            <CardTitle>專案概覽</CardTitle>
+            <CardDescription>此專案是資訊安全課程的期末作業，專注於網頁安全原則的實際應用。</CardDescription>
         </CardHeader>
         <CardContent>
             <p className="text-sm text-muted-foreground">
-            The application is built with Next.js and demonstrates various security measures for both frontend and backend. It includes simulations of common vulnerabilities, explanations of mitigation techniques, and leverages GenAI for security auditing and documentation generation. The goal is to create a well-architected, readable, and secure application that meets the course requirements.
+            此應用程式使用 Next.js 建構，展示了前端和後端的各種安全措施。它包括常見漏洞的模擬、緩解技術的解釋，並利用 GenAI 進行安全稽核和文件生成。目標是建立一個架構良好、易於閱讀且安全的應用程式，以滿足課程要求。
             </p>
         </CardContent>
       </Card>

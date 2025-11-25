@@ -17,10 +17,10 @@ export default function DocumentationPage() {
     setDocumentation("");
     startTransition(async () => {
       const result = await runDocumentationGeneration();
-      if (result.startsWith("An error occurred")) {
+      if (result.startsWith("發生錯誤")) {
         toast({
           variant: "destructive",
-          title: "Generation Failed",
+          title: "生成失敗",
           description: result,
         });
       } else {
@@ -32,19 +32,19 @@ export default function DocumentationPage() {
   return (
     <div>
       <PageHeader
-        title="GenAI Project Documentation"
-        description="Automatically generate project documentation based on the codebase structure and overview."
+        title="GenAI 專案文件"
+        description="根據程式碼庫結構和概覽自動生成專案文件。"
       >
         <Button onClick={handleGenerate} disabled={isPending}>
           {isPending ? (
             <>
               <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-              Generating...
+              生成中...
             </>
           ) : (
             <>
               <FileText className="mr-2 h-4 w-4" />
-              Generate Documentation
+              生成文件
             </>
           )}
         </Button>
@@ -54,7 +54,7 @@ export default function DocumentationPage() {
         <div className="flex items-center justify-center rounded-lg border border-dashed p-12">
             <div className="text-center">
                 <Loader2 className="mx-auto h-12 w-12 animate-spin text-muted-foreground" />
-                <p className="mt-4 text-sm text-muted-foreground">AI is writing documentation...</p>
+                <p className="mt-4 text-sm text-muted-foreground">AI 正在撰寫文件...</p>
             </div>
         </div>
       )}
@@ -62,7 +62,7 @@ export default function DocumentationPage() {
       {documentation && !isPending && (
         <Card>
           <CardHeader>
-            <CardTitle>Generated Documentation</CardTitle>
+            <CardTitle>生成的文件</CardTitle>
           </CardHeader>
           <CardContent>
             <pre className="whitespace-pre-wrap rounded-md bg-muted p-4 font-code text-sm text-foreground">
@@ -76,8 +76,8 @@ export default function DocumentationPage() {
          <div className="flex items-center justify-center rounded-lg border border-dashed p-12">
             <div className="text-center">
                 <FileText className="mx-auto h-12 w-12 text-muted-foreground" />
-                <h3 className="mt-4 text-lg font-medium">Ready to Document</h3>
-                <p className="mt-1 text-sm text-muted-foreground">Click the button to generate project documentation.</p>
+                <h3 className="mt-4 text-lg font-medium">準備建立文件</h3>
+                <p className="mt-1 text-sm text-muted-foreground">點擊按鈕以生成專案文件。</p>
             </div>
         </div>
       )}

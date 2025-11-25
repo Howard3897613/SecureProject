@@ -23,12 +23,12 @@ import {
 } from "@/components/ui/sidebar";
 
 const links = [
-  { href: "/", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/vulnerabilities", label: "Vulnerabilities", icon: ShieldAlert },
-  { href: "/audit", label: "Security Audit", icon: ScanLine },
-  { href: "/database", label: "Database Security", icon: Database },
-  { href: "/documentation", label: "Documentation", icon: FileText },
-  { href: "/report", label: "Security Report", icon: ClipboardCheck },
+  { href: "/", label: "儀表板", icon: LayoutDashboard },
+  { href: "/vulnerabilities", label: "漏洞", icon: ShieldAlert },
+  { href: "/audit", label: "安全稽核", icon: ScanLine },
+  { href: "/database", label: "資料庫安全", icon: Database },
+  { href: "/documentation", label: "文件", icon: FileText },
+  { href: "/report", label: "安全報告", icon: ClipboardCheck },
 ];
 
 export default function MainSidebar() {
@@ -41,7 +41,7 @@ export default function MainSidebar() {
           <div className="p-2 rounded-lg bg-primary text-primary-foreground">
             <Shield size={24} />
           </div>
-          <h1 className="text-lg font-semibold font-headline">SecureCourseProject</h1>
+          <h1 className="text-lg font-semibold font-headline">安全課程專案</h1>
         </div>
       </SidebarHeader>
 
@@ -73,7 +73,7 @@ export default function MainSidebar() {
             <a href="https://github.com/firebase/genkit" target="_blank" rel="noopener noreferrer" className="w-full">
               <SidebarMenuButton tooltip="GitHub" className="w-full justify-start">
                   <Github className="size-4" />
-                  <span>View on GitHub</span>
+                  <span>在 GitHub 上查看</span>
               </SidebarMenuButton>
             </a>
           </SidebarMenuItem>

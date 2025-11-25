@@ -8,17 +8,17 @@ import {
 } from "@/components/ui/chart"
 
 const chartData = [
-  { type: "Backend", implemented: 5, total: 5 },
-  { type: "Frontend", implemented: 3, total: 3 },
+  { type: "後端", implemented: 5, total: 5 },
+  { type: "前端", implemented: 3, total: 3 },
 ];
 
 const chartConfig = {
   implemented: {
-    label: "Implemented",
+    label: "已實作",
     color: "hsl(var(--primary))",
   },
   total: {
-    label: "Required",
+    label: "必要",
     color: "hsl(var(--border))",
   }
 }
