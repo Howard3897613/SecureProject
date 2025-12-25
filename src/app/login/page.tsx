@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { Github } from 'lucide-react';
+import { Chrome } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useUser, signInWithGoogle, signOutUser } from '@/firebase';
 import { Shield } from 'lucide-react';
@@ -46,7 +46,7 @@ export default function LoginPage() {
           請登入以繼續
         </p>
         <Button onClick={handleSignIn} className="w-full">
-          <Github className="mr-2 h-4 w-4" />
+          <Chrome className="mr-2 h-4 w-4" />
           使用 Google 登入
         </Button>
       </div>
