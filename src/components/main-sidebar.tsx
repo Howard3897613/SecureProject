@@ -12,6 +12,7 @@ import {
   ClipboardCheck,
   Github,
   Shield,
+  LogOut,
 } from "lucide-react";
 import {
   SidebarHeader,
@@ -21,6 +22,9 @@ import {
   SidebarContent,
   SidebarFooter,
 } from "@/components/ui/sidebar";
+import { signOutUser } from "@/firebase";
+import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
+import { useUser } from "@/firebase";
 
 const links = [
   { href: "/", label: "儀表板", icon: LayoutDashboard },
@@ -33,6 +37,11 @@ const links = [
 
 export default function MainSidebar() {
   const pathname = usePathname();
+  const { user } = useUser();
+
+  const handleSignOut = async () => {
+    await signOutUser();
+  };
 
   return (
     <>
@@ -46,6 +55,24 @@ export default function MainSidebar() {
       </SidebarHeader>
 
       <SidebarContent className="p-2">
+        {user && (
+          <div className="flex items-center gap-3 px-2 py-4">
+            <Avatar className="h-8 w-8">
+              <AvatarImage src={user.photoURL || ''} alt={user.displayName || 'User'} />
+              <AvatarFallback>
+                {user.displayName ? user.displayName[0] : 'U'}
+              </AvatarFallback>
+            </Avatar>
+            <div className="flex flex-col">
+              <span className="text-sm font-semibold text-sidebar-foreground">
+                {user.displayName}
+              </span>
+              <span className="text-xs text-muted-foreground">
+                {user.email}
+              </span>
+            </div>
+          </div>
+        )}
         <SidebarMenu>
           {links.map((link) => (
             <SidebarMenuItem key={link.href}>
@@ -69,6 +96,12 @@ export default function MainSidebar() {
 
       <SidebarFooter>
         <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton onClick={handleSignOut} tooltip="登出" className="w-full justify-start">
+                <LogOut className="size-4" />
+                <span>登出</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
           <SidebarMenuItem>
             <a href="https://github.com/firebase/genkit" target="_blank" rel="noopener noreferrer" className="w-full">
               <SidebarMenuButton tooltip="GitHub" className="w-full justify-start">
