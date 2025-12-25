@@ -1,4 +1,4 @@
-# 安全專案展示 (Secure Project Showcase)
+# 資訊安全期末專案展示 (Secure Project Showcase)
 
 > 一個展示關鍵網頁應用程式安全原則的 Next.js 與 Firebase 入門專案。
 
