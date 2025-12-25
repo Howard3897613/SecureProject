@@ -2,20 +2,21 @@
 
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { Chrome } from 'lucide-react';
+import { Chrome, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { useUser, signInWithGoogle, signOutUser } from '@/firebase';
+import { useUser, signInWithGoogle, useAuthReady } from '@/firebase';
 import { Shield } from 'lucide-react';
 
 export default function LoginPage() {
-  const { user, loading } = useUser();
+  const { user, loading: userLoading } = useUser();
+  const isAuthReady = useAuthReady();
   const router = useRouter();
 
   useEffect(() => {
-    if (user && !loading) {
+    if (isAuthReady && !userLoading && user) {
       router.push('/');
     }
-  }, [user, loading, router]);
+  }, [isAuthReady, user, userLoading, router]);
 
   const handleSignIn = async () => {
     try {
@@ -25,10 +26,13 @@ export default function LoginPage() {
     }
   };
 
-  if (loading || user) {
+  // Show loading indicator while auth status is being determined or if a user
+  // object is being loaded. This prevents the login page from flashing
+  // for an already logged-in user.
+  if (!isAuthReady || userLoading || user) {
     return (
       <div className="flex h-screen w-full items-center justify-center">
-        <p>載入中...</p>
+        <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
       </div>
     );
   }

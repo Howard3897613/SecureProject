@@ -1,10 +1,12 @@
 'use client';
 
-import { useState, useEffect, type ReactNode } from 'react';
-import { FirebaseProvider, initializeFirebase } from '@/firebase';
-import type { FirebaseApp } from 'firebase/app';
-import type { Auth } from 'firebase/auth';
-import type { Firestore } from 'firebase/firestore';
+import { useState, useEffect, type ReactNode, createContext, useContext } from 'react';
+import { onAuthStateChanged, type Auth, getAuth } from 'firebase/auth';
+import { getApp, getApps, initializeApp, type FirebaseApp } from 'firebase/app';
+import { getFirestore, type Firestore } from 'firebase/firestore';
+
+import { firebaseConfig } from './config';
+import { FirebaseProvider } from './provider';
 
 type FirebaseServices = {
   app: FirebaseApp;
@@ -12,17 +14,26 @@ type FirebaseServices = {
   firestore: Firestore;
 };
 
+const AuthReadyContext = createContext<boolean>(false);
+
 export function FirebaseClientProvider({ children }: { children: ReactNode }) {
   const [services, setServices] = useState<FirebaseServices | null>(null);
+  const [isAuthReady, setIsAuthReady] = useState(false);
 
   useEffect(() => {
-    // Firebase should only be initialized on the client.
-    const firebaseServices = initializeFirebase();
-    setServices(firebaseServices);
+    const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
+    const auth = getAuth(app);
+    const firestore = getFirestore(app);
+    setServices({ app, auth, firestore });
+
+    const unsubscribe = onAuthStateChanged(auth, () => {
+      setIsAuthReady(true);
+    });
+
+    return () => unsubscribe(); // Cleanup on unmount
   }, []);
 
-  if (!services) {
-    // You can show a loader here if you want.
+  if (!services || !isAuthReady) {
     return null;
   }
 
@@ -32,7 +43,11 @@ export function FirebaseClientProvider({ children }: { children: ReactNode }) {
       auth={services.auth}
       firestore={services.firestore}
     >
-      {children}
+      <AuthReadyContext.Provider value={isAuthReady}>
+        {children}
+      </AuthReadyContext.Provider>
     </FirebaseProvider>
   );
 }
+
+export const useAuthReady = () => useContext(AuthReadyContext);
